@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Birthday Surprise</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Dancing Script', cursive;
+      background-image: url('bg.jpg'); /* your romantic background */
+      background-size: cover;
+      background-position: center;
+      min-height: 100vh;
+      color: #111;
+    }
+
+    /* Full-screen intro */
+    #intro {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      background: rgba(0,0,0,0.4);
+      z-index: 10;
+      transition: opacity 1s ease;
+    }
+
+    #intro h1 {
+      font-size: 48px;
+      font-weight: 900;
+      padding: 20px 40px;
+      border-radius: 15px;
+      background-color: rgba(255,255,255,0.7);
+      color: #111; /* dark heading for first page */
+      text-align: center;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    #intro h1.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    #content {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      min-height: 100vh;
+      background: rgba(0,0,0,0.2); /* slightly dark overlay for text readability */
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 20px;
+      background: #ff4d6d;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      margin-top: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    /* Centered image */
+    img {
+      width: 250px;
+      border-radius: 15px;
+      margin: 20px auto;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      display: block;
+    }
+
+    /* Long message text */
+    p {
+      white-space: pre-line;
+      font-size: 20px;
+      line-height: 1.6;
+      color: #111; /* dark black text for readability */
+      text-shadow: 1px 1px 4px rgba(255,255,255,0.5);
+      margin: 20px auto;
+      max-width: 600px;
+      text-align: center;
+    }
+
+    /* Main heading animation */
+    h2 {
+      font-weight: 900;
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 12px;
+      background-color: rgba(255,255,255,0.7);
+      color: #111;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity 1s ease, transform 1s ease;
+      margin-bottom: 20px;
+    }
+
+    h2.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Intro full screen -->
+  <div id="intro">
+    <h1 id="introHeading">❤️ Happy Birthday Man ❤️</h1>
+    <button onclick="showSurprise()">Open Surprise 🎁</button>
+  </div>
+
+  <!-- Main content hidden initially -->
+  <div id="content">
+    <h2 id="birthdayHeading">❤️ Happy Happier Happiest Birthday Man 🫂❤️</h2>
+
+    <!-- CENTERED IMAGE -->
+    <img src="C:\Users\nampa\OneDrive\Desktop\NIKITHAA\photo.mpg.html.jpeg" alt="Birthday Photo">
+
+    <!-- MESSAGE BELOW IMAGE -->
+    <p>
+If birthdays could hear feelings,  
+mine would call your name tonight 🌌  
+
+We met only a few times in all these years,  
+like two stars crossing paths for a moment ✨  
+and now, even our words  
+take time to reach each other 💭  
+
+But some people don’t need daily talks  
+to stay important 💙  
+they stay in silence,  
+like a soft memory  
+that never really leaves 🌿  
+
+I don’t know when distance came,  
+or when conversations became quiet 🌙  
+but I know this…  
+you were never small to me 🌟  
+
+On your birthday 🎂  
+I just want you to feel this truth:  
+somewhere, someone  
+still wishes for your happiness  
+still prays for your peace  
+still remembers your smile 🤍  
+
+Maybe we are not close now,  
+maybe life pulled us apart 🚶‍♂️🚶‍♀️  
+but some bonds don’t break,  
+they just learn to wait 🌌  
+
+If I could send one thing to you today,  
+it would not be a gift 🎁  
+it would be a feeling…  
+that you were never forgotten 💫  
+
+Happy Birthday to a person  
+who once walked into my life  
+and quietly stayed in my heart 💙  
+even from a distance 🌙✨
+    </p>
+
+    <!-- SONG -->
+    <audio id="song" controls>
+      <source src="C:\Users\nampa\OneDrive\Desktop\NIKITHAA\song.mp3.html.mpeg" type="audio/mpeg">
+      Your browser does not support the audio element.
+    </audio>
+  </div>
+
+  <script>
+    // Animate intro heading on page load
+    window.onload = () => {
+      document.getElementById("introHeading").classList.add("show");
+    }
+
+    function showSurprise() {
+      // Hide intro overlay
+      document.getElementById("intro").style.opacity = "0";
+      setTimeout(() => {
+        document.getElementById("intro").style.display = "none";
+        document.getElementById("content").style.display = "flex";
+
+        // Animate main heading
+        document.getElementById("birthdayHeading").classList.add("show");
+
+        // Play song
+        document.getElementById("song").play();
+      }, 1000); // wait for fade out
+    }
+  </script>
+</body>
+</html>
